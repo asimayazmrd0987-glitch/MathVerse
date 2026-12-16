@@ -8,7 +8,7 @@ Download the repository as a ZIP and extract it. Open [docs/index.html](docs/ind
 
 To make one portable classroom file, run `node tools/offline.cjs` from the repository root. This optional command writes `MathVerse-v6-Offline.html` with the code, icons, fonts and font notices embedded. Rebuild it after changing the app.
 
-For public hosting, follow [Publish from GitHub to Vercel](PUBLISH.md). For student activities, see the [classroom worksheet](WORKSHEET.md).
+For student activities, see the [classroom worksheet](WORKSHEET.md).
 
 ## Course map
 
