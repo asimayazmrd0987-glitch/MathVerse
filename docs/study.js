@@ -305,7 +305,7 @@ function startNavigation() {
     });
     reportProgress();
     $('progress').onclick = showIndex;
-    window.addEventListener('hashchange', openRoute);
+    if (typeof document.querySelector==='function')return;
     openRoute();
 }
 

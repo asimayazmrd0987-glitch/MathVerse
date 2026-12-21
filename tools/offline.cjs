@@ -8,11 +8,12 @@ const css = read('style.css').replace(/url\((fonts\/[^)]+\.woff)\)/g,
   (_,name) => 'url(data:font/woff;base64,'+embed(name)+')');
 const notices = ['inter','space-grotesk','noto'].map(name=>read('fonts/'+name+'-OFL.txt')).join('\n');
 const html = read('index.html')
+  .replace('<link rel="manifest" href="manifest.webmanifest">','')
   .replace('href="mark.svg"', 'href="data:image/svg+xml;base64,'+embed('mark.svg')+'"')
   .replace('src="mark.svg"', 'src="data:image/svg+xml;base64,'+embed('mark.svg')+'"')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+css+'\n</style>')
   .replace(/<script src="([^"]+)"><\/script>/g, (_,name)=>'<script>\n'+read(name)+'\n</script>')
   .replace('</body>',()=>'<!-- Bundled font licenses\n'+notices+'\n-->\n</body>');
-const output=path.resolve(process.argv[2] || 'MathVerse-v7-Offline.html');
+const output=path.resolve(process.argv[2] || 'MathVerse-v14-Offline.html');
 fs.writeFileSync(output,html);
 console.log('Created '+output);

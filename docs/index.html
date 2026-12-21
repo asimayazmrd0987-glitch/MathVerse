@@ -4,11 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <title>MathVerse • Interactive Calculus, Physics, Statistics and Algorithms</title>
 <meta name="theme-color" content="#0c1019">
-<meta name="description" content="Explore Calculus I, II and III, physics, linear algebra, DSA, probability and statistics with 40 bilingual visual labs, worked examples and practice questions.">
+<meta name="description" content="Explore Calculus I, II and III, physics, linear algebra, DSA, probability and statistics with interactive visual labs, worked examples and practice questions.">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="shell">
+<div id="rail"></div>
+<div id="content"><div id="top"></div><div id="bar"></div><div id="work"></div>
+<div id="legacy">
 <header><div class="brand"><img src="mark.svg" alt="" width="40" height="40">MathVerse</div>
 <nav id="nav" aria-label="Courses"></nav>
 <div class="userTools"><button id="progress" aria-label="Study progress"></button><button class="icon" id="help" aria-label="How to use MathVerse" title="How to use MathVerse"></button>
@@ -42,6 +47,9 @@
 <div id="transport"><button id="start"></button><label id="speedbox"><select id="speed" aria-label="Animation speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
 </aside>
 </main>
+</div></div>
+<dialog id="popup"></dialog><div id="message" role="status"></div>
+</div>
 <dialog id="modal"><div class="dtop"><h2 id="dtitle"></h2><button class="icon" id="close" aria-label="Close"></button></div><div id="article"></div></dialog>
 <noscript>MathVerse requires JavaScript to draw and animate the graphs.</noscript>
 <script src="math.js"></script>
@@ -58,4 +66,5 @@
 <script src="plotter.js"></script>
 <script src="v7-labs.js"></script>
 <script src="render.js"></script>
+<script src="studio.js"></script>
 </body></html>

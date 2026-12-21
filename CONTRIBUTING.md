@@ -15,3 +15,7 @@ Keep each numerical model independent of the DOM. For a new lesson, add a unique
 3. Check keyboard navigation, phone width and a desktop view. Check that Play, Pause, Reset, focus mode and PNG export still work.
 4. Open a direct lesson link, refresh, answer a practice question, and revisit the progress counter. Confirm that the app is usable with browser storage disabled.
 5. Give credit and include redistribution terms for any new assets.
+
+## Workbench changes
+
+For the v14 tools, register each route in docs/studio.js and supply an English and Urdu learning cue. Keep user data out of HTML unless escaped. Test the controls and the model at the initial and final steps. Keep identifiers stable for saved experiments. Update tests/studio.test.cjs and check the standalone file with the browser offline. For changes to the cached files, check docs/sw.js and the versioned cache name.

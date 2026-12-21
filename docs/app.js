@@ -815,6 +815,7 @@ canvas.onwheel = (e)=>{
     zoom(exp(clamp(-e.deltaY * .00155, -.6, .6)), e.offsetX, e.offsetY);
 };
 document.addEventListener('keydown', (e)=>{
+    if (window.mvActive || document.getElementById('popup')?.open) return;
     if ($('modal').open) return;
     if (e.key === 'Escape') {
         if ($('menu')) closeMenu();

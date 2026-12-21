@@ -86,3 +86,27 @@ In Vector fields set strength to 1 and time to 0. Compare Rotation, Source and S
 4. The slots are 9, 0 and 1. The repeated key stays at 9. The route changes from A–C–E–D–F (9) to A–C–B–D–F (10).
 5. The mean drops from 22 to 3. The median stays at 3. The long upper whisker shrinks.
 6. There are 1,600 true positives and 800 false positives. The fraction is 1,600 / 2,400 = 2/3.
+
+## MathVerse 14 classroom challenges
+
+Use the search button to find each tool. Predict the result before pressing Step or changing an input.
+
+1. Plot `x²+y²+z²=25`. Select the z slice and set z to 3. What radius do you expect? At which z does the circle shrink to a point?
+2. In Step solver choose the definite integral of `x²+3x`. Compare the result from 0 to 2 with the reversed limits.
+3. Open AVL rotations. Enter `30 10 20` and step through the insertions before deletion. Which key becomes the root?
+4. Build a parallel circuit with 10 Ω and 20 Ω resistors at 12 V. Predict the current through each resistor.
+5. In CSV & inference, paste three rows with pairs (1,2), (2,4) and (3,6). Interpret the correlation. Can the plot establish causation?
+6. In K-nearest neighbors add a single coral example inside the teal region. Increase k from 1 to 5. Explain what happens to the local boundary.
+7. In CPU simulator enter LDI 255, ADD 2 and HLT on separate lines. Advance to the last step. Why is the answer different from 257?
+8. In the three-variable K-map choose mask 255. Turn one cell off, then on again. How many input patterns now give a true output?
+
+### Answer checks
+
+1. The slice satisfies x²+y²=16. Its radius is 4. At z = ±5 the slice is a point that may be too small for the sampling grid.
+2. 26/3 and −26/3.
+3. The left-right rotation makes 20 the root.
+4. 1.2 A and 0.6 A, giving 1.8 A total.
+5. The three points have r = 1. The graph alone does not establish causation.
+6. With k = 1 a single example controls its nearest region. Increasing k can let the local majority override it.
+7. An 8-bit accumulator wraps modulo 256. It holds 1.
+8. All eight input patterns are true, so the expression simplifies to 1.

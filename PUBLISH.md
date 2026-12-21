@@ -1,12 +1,12 @@
-# Publish MathVerse 7.0 from GitHub to Vercel
+# Publish MathVerse 14.0 from GitHub to Vercel
 
 The repository contains the application, tests and teaching materials. Vercel serves the contents of `docs` as a static website. The standalone classroom HTML is a separate download and is unnecessary for deployment.
 
 ## Update an existing deployment
 
-Use the existing GitHub repository and Vercel project. This release builds on the v6 source archive. Check for any newer changes in your repository before copying the files.
+Use the existing GitHub repository and Vercel project. This release builds on the v7 source archive. Check for any newer changes in your repository before copying the files.
 
-1. Start with a clean working tree on your current production branch. Fetch the latest work with `git pull --ff-only`. Create a review branch with `git switch -c mathverse-v7`.
+1. Start with a clean working tree on your current production branch. Fetch the latest work with `git pull --ff-only`. Create a review branch with `git switch -c mathverse-v14`.
 2. Extract the ZIP elsewhere. Copy its contents into the repository root, preserving `.git` and merging any local changes. Check for `docs/index.html` and `vercel.json` directly in that root. The offline HTML stays separate.
 3. Open `docs/index.html`. Check the examples in README.md. Run `node --test` if Node.js is available.
 4. Review `git status` and `git diff`, then run the following in your repository.
@@ -14,8 +14,8 @@ Use the existing GitHub repository and Vercel project. This release builds on th
 ```sh
 git add docs tests tools README.md PUBLISH.md WORKSHEET.md CONTRIBUTING.md vercel.json .gitignore .gitattributes
 git diff --cached --stat
-git commit -m "Add MathVerse equation plotting and ten new labs"
-git push -u origin mathverse-v7
+git commit -m "Upgrade MathVerse to version 14"
+git push -u origin mathverse-v14
 ```
 
 5. Check the preview if enabled, then merge the branch into your production branch on GitHub. Keep the project root at the repository root with output `docs`. Check the production URL in a signed-out browser. On the same origin and browser, existing lesson IDs, progress and language preferences are preserved. To undo this release, revert the merged pull request.
@@ -42,7 +42,7 @@ git --version
 git init -b main
 git add .
 git status
-git commit -m "Add MathVerse 7.0 with 40 interactive labs"
+git commit -m "Add MathVerse 14.0 with Graph Studio and new labs"
 git remote add origin https://github.com/YOUR-USERNAME/MathVerse.git
 git push -u origin main
 ```
@@ -96,3 +96,11 @@ By default, Vercel deploys pushes to the production branch. Use a separate Git b
 - [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github)
 - [Vercel build and output settings](https://vercel.com/docs/builds/configure-a-build)
 - [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json)
+
+## Release checklist for 14.0
+
+- Keep the entire docs folder together, including the manifest, two app icons, service worker and fonts. Do not upload the ZIP itself as the website.
+- The optional public feedback address is the `contact` constant in `docs/studio.js`. It starts empty. Students can still download a report or fill in a recipient in their own mail app. Use a public address only. No private credentials belong in this repository.
+- Rebuild the portable HTML with `node tools/offline.cjs` after editing. The hosted app can cache its files after the first successful visit on HTTPS or localhost. For later releases, increment the cache name and update the asset list in `docs/sw.js` if any files change.
+- Verify a guest session on the production domain, reopen a shared formula, test an existing bookmark such as `#stokes`, then reload after going offline. If a deployment asks visitors to log in, review project access settings before sharing the address.
+- A saved experiment link can contain data. Test with synthetic inputs and keep personal student data out of screenshots and links.
