@@ -1388,3 +1388,61 @@ dialog {
 #modal .dtop { position:sticky; top:-26px; background:#131a27; z-index:1; padding-block:12px; margin-top:-12px }
 #modal[open] { scroll-padding:54px 0 12px }
 @media(max-width:480px){ #modal .dtop{top:-19px} }
+
+/* Equation workspace */
+#studio{position:relative;background:#101622;border-bottom:1px solid var(--line);padding:11px 24px;z-index:4}
+#quick,.write{display:flex;align-items:center;gap:10px}
+#quick{max-width:1510px;margin:auto}
+.write{flex:1;min-width:0;height:46px;border:1px solid #36445b;background:#090f1c;border-radius:10px;padding:0 9px 0 16px}
+.write:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px #5ce9ce16}
+.write>span{font:italic 22px Georgia;color:var(--mint)}
+#equation{min-width:0;flex:1;border:0;background:none;color:#e8f8ff;font:16px Inter;outline:none}
+#equation::placeholder{color:#92a1bb}
+#clearEq{font-size:22px;color:var(--mid);width:30px;height:38px}
+#quick>button,#dimension{font:700 14px Inter;height:44px;padding:0 16px;border-radius:9px;background:#1b2537;border:1px solid #344158;gap:9px}
+#quick>#plotNow{background:var(--mint);color:#072621;border-color:transparent}
+#quick>button:hover{filter:brightness(1.15)}
+#quick>button:disabled{opacity:.44}
+#quick #shareEq{padding:0 12px}
+#dimension{width:96px;padding:0 9px;appearance:auto}
+#issue{position:absolute;left:24px;top:96%;right:24px;max-width:670px;background:#40282a;color:#ffddc4;border-radius:9px;padding:11px 17px;font-size:14px}
+#dataset,.direct{border:1px solid #46546c;border-radius:8px;background:#151f30;color:var(--ink);font:16px/1.5 Inter;padding:8px;width:100%;resize:vertical}
+.direct{width:104px;height:32px}
+#panel output{cursor:text;text-decoration:underline dotted #699e9e;text-underline-offset:4px}
+#dataHelp{font-size:13px;line-height:1.5;color:var(--mid);padding:5px 0 10px}
+#dataForm .aux{width:100%}
+#formula{overflow-wrap:anywhere}
+#menu.courses{overflow-y:auto;max-height:min(518px,calc(100dvh - 128px))}
+#menu{z-index:30}
+#article .eqChoice{text-align:left;overflow-wrap:anywhere}
+body.focus #studio{display:none}
+@media(min-width:861px){
+ body:not(.focus) main{height:calc(100dvh - var(--hh) - 69px)}
+ header{gap:16px;padding-inline:18px}
+ nav{gap:clamp(11px,1.45vw,32px)}
+ nav button{font-size:clamp(.81rem,1vw,.96rem)}
+}
+@media(min-width:861px) and (max-width:1430px){nav button svg:first-child{display:none}}
+@media(min-width:861px) and (max-width:1180px){nav button svg:last-child{display:none}nav{gap:12px}header{gap:10px;padding-inline:10px}.brand{font-size:1.22rem}.brand img{width:28px}}
+@media(max-width:860px){
+ #studio{padding:8px 12px}#quick{gap:7px;flex-wrap:wrap}
+ .write{height:43px;padding:0 4px 0 10px;gap:4px}
+ #quick>button,#dimension{height:41px;padding:0 10px;font-size:13px}
+ #issue{left:10px;right:10px}
+}
+@media(max-width:640px){
+ .write{flex:1 0 calc(100% - 84px)}
+ #quick #plotNow{order:1;width:75px}
+ #dimension,#ideas,#shareEq{order:2}
+ #quick #ideas{flex:1}
+ #quick>button:not(#plotNow),#dimension{height:34px}
+ #equation::placeholder{font-size:12px}
+ #headline{max-width:calc(100% - 135px)}
+ #formula{max-height:50px;overflow:auto}
+}
+#pointForm{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px}
+#pointForm input{background:#141e30;color:inherit;border:1px solid #334259;border-radius:7px;width:100%;height:34px;padding:5px;font:inherit}
+#pointForm label{margin:0;min-width:0}
+#pointForm .aux{height:34px;padding:0 10px}
+#pointValue{color:#69eddc;font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#pointValue:empty{display:none}

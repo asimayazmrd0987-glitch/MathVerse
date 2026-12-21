@@ -32,11 +32,13 @@ const surfaces = [
 function compile(source) {
     const str = source.toLowerCase().replaceAll('π', 'pi').replace(/[·×]/g, '*').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').trim();
     if (!str || str.length > 100) throw Error('Enter an expression with up to 100 characters.');
-    const tokens = str.match(/\d*\.\d+|\d+\.?|sin|cos|tan|sqrt|abs|exp|log|ln|pi|[^\s]/g);
+    const tokens = str.match(/\d*\.\d+|\d+\.?|asin|acos|atan|sinh|cosh|tanh|sin|cos|tan|sqrt|cbrt|abs|exp|log10|log|ln|pi|[^\s]/g);
+    if(tokens.some((t,j)=>j>0&&Number.isFinite(+t)&&Number.isFinite(+tokens[j-1])))throw Error('Check your decimal points or insert * between numbers.');
     const funcs = {
         sin,
         cos,
-        tan: Math.tan,
+        tan: Math.tan, asin:Math.asin, acos:Math.acos, atan:Math.atan,
+        sinh:Math.sinh, cosh:Math.cosh, tanh:Math.tanh, log10:Math.log10, cbrt:Math.cbrt,
         sqrt,
         abs,
         exp,
@@ -62,7 +64,7 @@ function compile(source) {
         else if (t === 'pi' || t === 'e' || Number.isFinite(+t)) {
             const n = t === 'pi' ? PI : t === 'e' ? Math.E : +t;
             a = ()=>n;
-        } else throw Error('Use x, y, numbers and supported functions. See Help.');
+        } else throw Error('Use x, y, numbers and supported functions. See Examples.');
         if (tokens[i] === '^') {
             i++;
             const b = atom(), c = a;
@@ -96,7 +98,8 @@ function compile(source) {
     if (i !== tokens.length) throw Error('Check your expression.');
     for(let k = 0; k < 25; k++)if (Number.isFinite(result(k % 5 - 2, floor(k / 5) - 2))) return result;
     for(let k = 0; k < 50; k++)if (Number.isFinite(result(4.5 * sin(k), 4.5 * cos(3 * k)))) return result;
-    throw Error('No real values found in this view.');
+    for(let x=-100;x<=100;x++)if(Number.isFinite(result(x,0))||Number.isFinite(result(x,x)))return result;
+    throw Error('No real values found. Check the domain and any division by zero.');
 }
 const calculus = [
     [

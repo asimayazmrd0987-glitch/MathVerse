@@ -6,7 +6,7 @@ To report a calculation issue, include the course, lab, preset, inputs, observed
 
 The scripts in `docs/index.html` share a classic browser script scope. Keep their load order. Use relative paths, local assets and no private credentials. The static folder must work both as a local file and below a repository URL.
 
-Keep each numerical model independent of the DOM. For a new lesson, add a unique route and course entry in `docs/extended-models.js`. Match the lab index to the controls, animation, drawing, Learn entry, English practice entry and corresponding Urdu content. Keep existing route names and numeric IDs stable to preserve old bookmarks and progress. Check the tab-specific layout rules in `app.js` and the renderer dispatch in `render.js`. Update the test count and course map when the lab count changes.
+Keep each numerical model independent of the DOM. For a new lesson, add a unique route and course entry after the existing IDs in `docs/v7-models.js`. Match the lab index to the controls, animation, drawing, Learn entry, English practice entry and corresponding Urdu content. Keep existing route names and numeric IDs stable to preserve old bookmarks and progress. Check the tab-specific layout rules in `app.js` and the renderer dispatch in `render.js`. Update the test count and course map when the lab count changes.
 
 ## Before submitting
 

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>MathVerse • Interactive Calculus, Physics and Algorithms</title>
+<title>MathVerse • Interactive Calculus, Physics, Statistics and Algorithms</title>
 <meta name="theme-color" content="#0c1019">
-<meta name="description" content="Explore Calculus I, II and III, physics, linear algebra and DSA with 30 bilingual visual labs, worked examples and practice questions.">
+<meta name="description" content="Explore Calculus I, II and III, physics, linear algebra, DSA, probability and statistics with 40 bilingual visual labs, worked examples and practice questions.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,6 +13,14 @@
 <nav id="nav" aria-label="Courses"></nav>
 <div class="userTools"><button id="progress" aria-label="Study progress"></button><button class="icon" id="help" aria-label="How to use MathVerse" title="How to use MathVerse"></button>
 </div></header>
+<div id="studio">
+<form id="quick" role="search" aria-label="Plot a function">
+<div class="write"><span aria-hidden="true">ƒx</span><input id="equation" placeholder="Type f(x) or f(x,y) and press Enter" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Enter an equation to graph"><button type="button" id="clearEq" aria-label="Clear equation">×</button></div>
+<select id="dimension" aria-label="Graph dimension for bare expressions"><option value="auto">Auto</option><option value="2">2D</option><option value="3">3D</option></select>
+<button id="plotNow">Plot <span>↵</span></button>
+<button id="ideas" type="button" aria-label="Examples and recent graphs">Examples</button>
+<button id="shareEq" type="button" title="Copy equation link" aria-label="Copy equation link"></button>
+</form><div id="issue" role="alert" hidden></div></div>
 <main>
 <section id="scene" aria-label="Visualization">
 <canvas id="plot" tabindex="0" aria-label="Interactive graph"></canvas>
@@ -39,11 +47,15 @@
 <script src="math.js"></script>
 <script src="models.js"></script>
 <script src="extended-models.js"></script>
+<script src="v7-models.js"></script>
 <script src="app.js"></script>
 <script src="study.js"></script>
 <script src="new-lessons.js"></script>
 <script src="urdu.js"></script>
 <script src="labs.js"></script>
 <script src="extended-labs.js"></script>
+<script src="v7-lessons.js"></script>
+<script src="plotter.js"></script>
+<script src="v7-labs.js"></script>
 <script src="render.js"></script>
 </body></html>

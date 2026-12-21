@@ -1,6 +1,6 @@
 "use strict";
-const isAlgorithm = ()=>tab >= 22 && tab <= 26;
-const fixedView = ()=>tab >= 12 && tab !== 16;
+const isAlgorithm = ()=>(tab >= 22 && tab <= 26)||tab===33||tab===34;
+const fixedView = ()=>tab >= 12 && ![16,31,32].includes(tab);
 let traceFrames = [];
 
 function extendedPanel(pre) {
@@ -792,7 +792,7 @@ function algorithmView() {
                 const msg = 'Buffer  [ ' + f.aux.join(', ') + ' ]';
                 label(msg, x, base + 36, gold, min(fs * .87, w / (.54 * msg.length)));
             }
-            showRead(f.comparisons, f.writes, s.p === 3 ? 'O(n log n)' : 'O(n²)');
+            showRead(f.comparisons, f.writes, (s.p === 3||s.p===5) ? 'O(n log n)' : 'O(n²)');
         } else showRead(f.count, f.lo > f.hi ? 'Empty' : f.lo + ' … ' + f.hi, s.p ? 'O(n)' : 'O(log n)');
         legend([
             [

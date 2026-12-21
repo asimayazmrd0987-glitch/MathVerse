@@ -127,7 +127,7 @@ const palettes = [
 const mint = '#5ce9ce', gold = '#ffc87c', lilac = '#b297ff', blue = '#5897ff';
 const defaults = [
     {
-        expr: surfaces[0][1],
+        expr: surfaces[0][1], span:4.5, height:1,
         amp: 1,
         freq: 1,
         phase: 0,
@@ -208,7 +208,7 @@ const is3 = ()=>[
         3,
         10,
         11,
-        16
+        16,31,32
     ].includes(tab), touch = ()=>matchMedia('(pointer:coarse)').matches;
 const redraw = ()=>{
     dirty = true;
@@ -259,14 +259,15 @@ function build() {
     closeMenu();
     const pre = (name)=>field(name, options('p', sets[tab]));
     let content = '';
-    if (tab >= 15) {
+    if(tab>=30)content=panel7(pre);
+    else if (tab >= 15) {
         content = extendedPanel(pre);
     } else if (tab >= 7) {
         content = labPanel(pre);
     } else if (tab === 0) {
-        content = section('', field('Surface preset', '<button id="preset" class="selectbutton" aria-haspopup="true">' + thumb(s.p) + (surfaces[s.p]?.[0] || 'Custom Surface') + icon('down') + '</button>'), '<form id="edit">' + field('Function', '<span class="input"><span class="math">z =</span><input id="expression" autocomplete="off" spellcheck="false" maxlength="100" value="' + attr(s.expr) + '" aria-label="Function of x and y"><button hidden id="apply" title="Apply function" aria-label="Apply function">' + icon('ok') + '</button></span>') + '<div id="err" role="alert" hidden></div></form>') + section('Parameters', range('amp', 'Amplitude', .1, 2.5), range('freq', 'Frequency', .2, 3)) + section('Display', palette(), mesh(), axes());
+        content = section('', field('Surface preset', '<button id="preset" class="selectbutton" aria-haspopup="true">' + thumb(s.p) + (surfaces[s.p]?.[0] || 'Custom Surface') + icon('down') + '</button>')) + pointPanel() + section('Parameters', range('amp', 'Amplitude', .1, 2.5), range('freq', 'Frequency', .2, 3), range('span','Domain ±',.5,15,.1,1), range('height','Vertical scale',.2,3,.1,1)) + section('Display', palette(), mesh(), axes());
     } else if (tab === 1) {
-        content = section('', pre('Function'), range('x0', 'Tangent at x', -4, 4, .01), range('a', 'Lower bound a', -4, 4, .01), range('b', 'Upper bound b', -4, 4, .01)) + readings('Slope f′(x)', 'Signed integral') + section('Display', sw('tangent', 'Tangent line'), sw('area', 'Shaded integral'), axes());
+        content = section('', pre('Function'), range('x0', s.p===customIndex?'Sample at x':'Tangent at x', -4, 4, .01), range('a', 'Lower bound a', -4, 4, .01), range('b', 'Upper bound b', -4, 4, .01)) + (s.p===customIndex?readings('f(x)','Slope ≈','Integral ≈'):readings('Slope f′(x)', 'Signed integral')) + section('Display', sw('tangent', 'Tangent line'), sw('area', 'Shaded integral'), axes());
     } else if (tab === 2) {
         content = section('', pre('Loss surface'), range('rate', 'Learning rate', .02, 1, .01), range('x', 'Starting x', -4, 4, .1, 1), range('y', 'Starting y', -4, 4, .1, 1)) + readings('Iteration', 'Loss', 'Position') + section('Display', sw('trail', 'Path'), mesh(), axes());
     } else if (tab === 3) {
@@ -287,7 +288,7 @@ function build() {
         e.oninput = ()=>{
             s[e.id] = +e.value;
             sync(e.id);
-            if (tab >= 15) changeExtended(e.id);
+            if(tab>=30)change7(e.id);else if (tab >= 15) changeExtended(e.id);
             if (tab === 2) {
                 s.step = 0;
                 setRun(false);
@@ -329,30 +330,6 @@ function build() {
             $('palette').setAttribute('aria-label', 'Color map, ' + palettes[i][0]);
             redraw();
         });
-    if ($('expression')) {
-        $('expression').oninput = ()=>{
-            $('apply').hidden = false;
-            $('err').hidden = true;
-        };
-        $('edit').onsubmit = (e)=>{
-            e.preventDefault();
-            try {
-                const val = $('expression').value.trim(), f = compile(val);
-                s.p = surfaces.findIndex((a)=>a[1] === val);
-                fn = f;
-                elapsed = 0;
-                s.expr = val;
-                s.amp = s.freq = 1;
-                s.phase = 0;
-                setRun(false);
-                build();
-                redraw();
-            } catch (err) {
-                $('err').textContent = err.message;
-                $('err').hidden = false;
-            }
-        };
-    }
     document.querySelectorAll('.entry').forEach((e, i)=>{
         e.oninput = ()=>{
             if (e.value !== '' && e.validity.valid) {
@@ -378,7 +355,7 @@ function build() {
             redraw();
         }
     };
-    if (tab >= 15) bindExtended();
+    if(tab>=30)bind7();else if (tab >= 15) bindExtended();
     const copy = touch() ? [
         'Drag to rotate',
         'Drag to pan',
@@ -404,6 +381,8 @@ function build() {
         'Follow the visit order', 'Distances measured in cm',
         'Arrows show direction only', 'Projection onto the axis of a'
     ][tab - 12];
+    if(tab>=30 && fixedView())$('hints').textContent=hints7[tab-30];
+    numberControls();querySync();if(tab===0)bindPoint();
     canvas.style.touchAction = fixedView() ? 'pan-y' : 'none';
     canvas.style.cursor = fixedView() ? 'default' : 'grab';
     if (fixedView()) canvas.setAttribute('aria-label', names[tab] + '. Play or use the controls to explore.');
@@ -474,12 +453,14 @@ function sync(k) {
 
 function choose(i) {
     setRun(false);
+    if(tab<=1 && location.hash.includes('?eq='))history.replaceState(null,'','#'+routes[tab]);
     s.p = i;
+    if(tab>=30){s.frame=0;s.t=100}
     if (tab === 19 && i < 3) [s.n1, s.n2] = [[1,1.5],[1.5,1],[1.33,1]][i];
     if (isAlgorithm() && tab !== 25) s.frame = 0;
     elapsed = 0;
     if (tab === 0) {
-        s.expr = surfaces[i][1];
+        s.mark=null; s.expr = surfaces[i][1];
         fn = compile(s.expr);
         s.phase = 0;
         s.amp = s.freq = 1;
@@ -566,7 +547,7 @@ function setRun(on) {
 
 function play() {
     if (!running) {
-        if (tab >= 15) beginExtended();
+        if(tab>=30)begin7();else if (tab >= 15) beginExtended();
         else if (tab >= 7) startLab();
         if (tab === 2 && s.step >= trajectory(s).length - 1) s.step = 0;
         if ((tab === 3 || tab === 4) && s.t >= 100) s.t = 0;
@@ -633,7 +614,7 @@ function frame(time) {
                     break;
                 }
             default:
-                if (tab >= 15) advanceExtended(dt);
+                if(tab>=30)tick7(dt);else if (tab >= 15) advanceExtended(dt);
                 else tickLab(dt);
                 break;
             case 6:
@@ -677,6 +658,7 @@ function resetView() {
 $('reset').onclick = ()=>{
     setRun(false);
     elapsed = 0;
+    if(tab<=1 && location.hash.includes('?eq='))history.replaceState(null,'','#'+routes[tab]);
     s = states[tab] = fresh(tab);
     if (tab === 0) fn = compile(s.expr);
     resetView();
@@ -731,7 +713,7 @@ function info() {
     if (running) setRun(false);
     $('dtitle').setAttribute('lang','en');
     $('dtitle').textContent = 'Using MathVerse';
-    $('article').innerHTML = '<p>Choose a course and a lab. On a phone, swipe the course bar. Open <strong>Learn</strong> to choose English or Urdu for theory, a worked example and practice. The controls use English. The progress counter opens all lessons. Copy the address to share the current lesson. Slider settings are kept until you reload.</p><p>On graphs with zoom controls, drag to rotate or pan. In DSA, use Previous and Next step to inspect the algorithm. In physics labs, adjust the inputs to compare predictions. Use the wheel, pinch, or press + and − to zoom. The home icon restores the view. The camera saves a PNG.</p><p><strong>Keyboard</strong> &nbsp; F opens focus mode. Esc exits it. Space plays or pauses. Use the arrow keys on the graph to move it.</p><p><strong>Custom functions</strong> &nbsp; In 3D Graphing, enter an expression and press Enter or the check mark. Use x, y, pi, e, +, −, *, /, ^, sin, cos, tan, exp, log, ln, abs and sqrt. Angles are in radians. Try cos(x) + sin(y). Undefined and extreme values are omitted.</p>';
+    $('article').innerHTML = '<p>Choose a course and a lab. On a phone, swipe the course bar. Open <strong>Learn</strong> to choose English or Urdu for theory, a worked example and practice. The controls use English. The progress counter opens all lessons. Copy the address to share the current lesson. Slider settings are kept until you reload.</p><p>On graphs with zoom controls, drag to rotate or pan. In DSA, use Previous and Next step to inspect the algorithm. In physics labs, adjust the inputs to compare predictions. Use the wheel, pinch, or press + and − to zoom. The home icon restores the view. The camera saves a PNG.</p><p><strong>Keyboard</strong> &nbsp; F opens focus mode. Esc exits it. Space plays or pauses. Use the arrow keys on the graph to move it.</p><p><strong>Custom functions</strong> &nbsp; Use the top bar from any lab. Enter f(x) = x² or f(x,y) = x² − y² and press Enter. Choose Examples for syntax and history. Click a slider value to type a number within its range. A dash means a numerical result was unavailable. Use x, y, pi, e, +, −, *, /, ^, sin, cos, tan, exp, log, ln, abs and sqrt. Angles are in radians. Try cos(x) + sin(y). Undefined and extreme values are omitted.</p>';
     $('modal').showModal();
 }
 $('learn').onclick = ()=>study();
@@ -810,8 +792,11 @@ canvas.onpointermove = (e)=>{
 };
 canvas.onpointerup = (e)=>{
     touches.delete(e.pointerId);
-    if (!moved && tab === 0) {
+    if(!moved && tab===1){
+        setRun(false);s.x0=clamp(round((e.offsetX-cx)/unit*100)/100,-4,4);sync('x0');
+    }else if (!moved && tab === 0) {
         setRun(false);
+        s.mark=null;
         probing = [
             e.offsetX,
             e.offsetY
@@ -837,7 +822,7 @@ document.addEventListener('keydown', (e)=>{
         return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey || [
-        'INPUT',
+        'INPUT', 'TEXTAREA',
         'SELECT'
     ].includes(e.target.tagName)) return;
     if (e.key.toLowerCase() === 'f') {

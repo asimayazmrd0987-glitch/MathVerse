@@ -108,7 +108,7 @@ const extension = [
             'Bubble Sort',
             'Insertion Sort',
             'Selection Sort',
-            'Merge Sort'
+            'Merge Sort', 'Quick Sort', 'Heap Sort'
         ],
         {
             values: [
@@ -586,6 +586,34 @@ function sortTrace(p, values) {
             let small = i;
             for(let j = i + 1; j < a.length; j++)if (compare(small, j)) small = j;
             if (small !== i) swap(i, small);
+        }
+    } else if (p === 4) {
+        function quick(lo, hi) {
+            if (lo >= hi) return;
+            snap('Choose pivot '+a[hi]+' at index '+hi,[hi]);
+            let i=lo;
+            for(let j=lo;j<hi;j++)if(!compare(j,hi)){
+                if(i!==j)swap(i,j);
+                i++;
+            }
+            if(i!==hi)swap(i,hi);
+            snap('Pivot fixed at index '+i,[i]);
+            quick(lo,i-1); quick(i+1,hi);
+        }
+        quick(0,a.length-1);
+    } else if (p === 5) {
+        function sink(i,n){
+            while(2*i+1<n){
+                let j=2*i+1;
+                if(j+1<n && compare(j+1,j))j++;
+                if(!compare(j,i))break;
+                swap(i,j);i=j;
+            }
+        }
+        for(let i=floor(a.length/2)-1;i>=0;i--)sink(i,a.length);
+        snap('Max heap ready. The root is the largest value.',[0]);
+        for(let i=a.length-1;i>0;i--){
+            swap(0,i);snap('Maximum fixed at index '+i+'. Restore heap.',[i]);sink(0,i);
         }
     } else {
         function merge(l, r) {

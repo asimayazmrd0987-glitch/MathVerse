@@ -117,35 +117,37 @@ function setup3() {
     unit = min(W / (curve ? 8.6 : descent ? 13.6 : 14.35), (H - (mobile ? 88 : 110)) / (curve ? 7.8 : descent ? 11.9 : 9.85)) * s.zoom;
     centerZ = curve ? s.p === 0 ? 2 : 0 : descent ? 9 : 0;
     zScale = curve ? 1 : descent ? s.p === 2 ? .10 : .16 : 1.67;
-    if (!curve && !descent && s.p < 0) {
+    if (tab===0 && (s.p<0 || s.span!==4.5)) {
         let m = 0;
         for(let i = -4; i <= 4; i++)for(let j = -4; j <= 4; j++){
-            let v = abs(fn(i, j));
+            let v = abs(fn(i*s.span*s.freq/4,j*s.span*s.freq/4));
             if (isFinite(v)) m = max(m, v);
         }
         zScale = 1.69 / max(.12, min(1e70, m));
     }
     if (tab === 0) {
-        if (s.p === 2 || s.p === 5) zScale /= max(1, s.freq ** 2);
+        zScale*=s.height;
+        if (s.span===4.5 && (s.p === 2 || s.p === 5)) zScale /= max(1, s.freq ** 2);
         zScale /= sqrt(max(1, s.amp / 1.45));
     }
+    const ratio=tab===0?4.5/s.span:1;
     proj = (x, y, z)=>[
-            cx + unit * (x * ca + y * sa),
-            cy + unit * ((x * sa - y * ca) * se - (z - centerZ) * zScale * ce)
+            cx + unit * ratio * (x * ca + y * sa),
+            cy + unit * (ratio*(x * sa - y * ca) * se - (z - centerZ) * zScale * ce)
         ];
 }
 
 function base3() {
     if (!s.axes) return;
-    const curve = tab === 3, descent = tab === 2, n = curve ? 6 : 10, z = descent ? 0 : curve ? 0 : -2.22 / zScale;
+    const ratio=tab===0?s.span/4.5:1, curve = tab === 3, descent = tab === 2, n = curve ? 6 : 10, z = descent ? 0 : curve ? 0 : -2.22 / zScale;
     ctx.save();
     const fade = ctx.createRadialGradient(cx, cy, unit * 2, cx, cy, unit * (curve ? 5.5 : 9.8));
     fade.addColorStop(0, '#455c804f');
     fade.addColorStop(.6, '#3b4f7060');
     fade.addColorStop(1, '#30415c00');
     for(let i = -n; i <= n; i++){
-        line(proj(i, -n, z), proj(i, n, z), fade, .85);
-        line(proj(-n, i, z), proj(n, i, z), fade, .85);
+        line(proj(i*ratio, -n*ratio, z), proj(i*ratio, n*ratio, z), fade, .85);
+        line(proj(-n*ratio, i*ratio, z), proj(n*ratio, i*ratio, z), fade, .85);
     }
     const end = curve ? 3.55 : W < 500 ? 5.62 : W < 700 ? 6.2 : 6.65;
     const top = descent ? 20 : curve ? s.p === 0 ? 5.1 : 3.05 : 3.95 / zScale;
@@ -166,7 +168,7 @@ function base3() {
         label(fmt(i, 4), x + 9, y, lc, 12, 'left');
     }
     for(let a = 0; a < 2; a++){
-        let p = (i)=>a === 0 ? proj(i, 0, z) : proj(0, i, z);
+        let p = (i)=>a === 0 ? proj(i*ratio, 0, z) : proj(0, i*ratio, z);
         arrow(p(-end), p(end), dark, 1.15, 7);
         const [x, y] = p(end + .31);
         label(a === 0 ? 'x' : 'y', x, y, '#bdcce4', 20, 'center', true);
@@ -181,7 +183,7 @@ function base3() {
                 x + 3 * vx / l,
                 y + 3 * vy / l
             ], dark, .9);
-            if (curve || !(i % 2)) label(i, x - 14 * vx / l, y - 14 * vy / l, '#8d9eb9', 12);
+            if (curve || !(i % 2)) label(tab===0?fmt(i*s.span/4.5,2):i, x - 14 * vx / l, y - 14 * vy / l, '#8d9eb9', 12);
         }
     }
     ctx.restore();
@@ -272,7 +274,7 @@ let savedBowl;
 
 // Build the height field. A stationary bowl can be reused across descent frames.
 function surface() {
-    const descent = tab === 2, n = 120, extent = 4.5;
+    const descent = tab === 2, n = 120, extent = tab===0?s.span:4.5;
     const density = min(dpr, Math.sqrt((running || touches.size ? 920000 : 2400000) / (W * H)));
     bufferWidth = round(W * density);
     bufferHeight = round(H * density);
@@ -302,7 +304,7 @@ function surface() {
     }
     pixels.fill(0);
     depth.fill(-Infinity);
-    let last = [], probe;
+    let last = [], probe, facets=0;
     const pal = ramps[s.pal];
     for(let j = 0; j <= n; j++){
         const y = (2 * j / n - 1) * extent, cur = [];
@@ -312,7 +314,7 @@ function surface() {
             let zz = (z - centerZ) * zScale;
             if (!Number.isFinite(zz) || abs(zz) > 6.2) continue;
             const [px, py] = proj(x, y, z);
-            const val = descent ? min(1, z / 17) : .5 + zz / (3.4 * clamp(s.amp, 1, 1.45)), d = (x * sa - y * ca) * ce + zz * se;
+            const val = descent ? min(1, z / 17) : .5 + zz / (3.4 * clamp(s.amp, 1, 1.45)), d = (x * sa - y * ca) * ce * (4.5/extent) + zz * se;
             const p = cur[i] = [
                 px * density,
                 py * density,
@@ -328,6 +330,7 @@ function surface() {
             if (abs(dzx) + abs(dzy) > 72) continue;
             const normal = 1 / sqrt(1 + dzx * dzx + dzy * dzy);
             const light = clamp(.86 + .23 * (.85 + dzx * .42 - dzy * .32) * normal + .09 * abs((se - dzx * sa * ce + dzy * ca * ce) * normal), .62, 1.18);
+            facets++;
             triangle(a, b, p, pal, light);
             triangle(a, c, p, pal, light);
         }
@@ -335,11 +338,12 @@ function surface() {
     }
     oc.putImageData(img, 0, 0);
     ctx.drawImage(off, 0, 0, W, H);
+    if(tab===0&&!facets)label("No surface here. Adjust domain or scale.",W/2,H*.4,gold,min(14,W/23));
     if (probing) {
         const ix = round(probing[0] * density), iy = round(probing[1] * density), d = depth[ix + iy * bufferWidth];
         if (Number.isFinite(d)) {
             const tx = (ix / density - cx) / unit, ty = (iy / density - cy) / unit, td = ty * se + d * ce;
-            const x = tx * ca + td * sa, y = tx * sa - td * ca, z = tab === 10 ? partialModels[s.p][2](x, y) : s.amp * fn(x * s.freq + s.phase, y * s.freq);
+            const x = (tx * ca + td * sa)*extent/4.5, y = (tx * sa - td * ca)*extent/4.5, z = tab === 10 ? partialModels[s.p][2](x, y) : s.amp * fn(x * s.freq + s.phase, y * s.freq);
             if (Number.isFinite(z)) probe = [
                 x,
                 y,
@@ -417,6 +421,7 @@ function planar() {
     cx = W / 2 + s.dx;
     cy = H * .51 + s.dy;
     unit = (tab === 1 ? min(W / 10, (H - 110) / 6.7) : tab === 4 ? min(W / 2.88, (H - 157) / 2.5) : min(W / 5.6, (H - 170) / 4.45)) * s.zoom;
+    if(tab===1 && s.p===customIndex)cy+=unit*(s.curveCenter||0);
     if (tab === 7) {
         unit = min(W / 7, (H - 145) / 6) * s.zoom;
         cx -= limitModels[s.p][2] * unit;
@@ -479,6 +484,7 @@ function planar() {
 }
 
 function calculusView() {
+    if(s.p===customIndex)return curvePlot(calculus[s.p][2]);
     const [, name, f, d, F] = calculus[s.p], x = s.x0, y = f(x), m = d(x);
     formula('<span>f(x)</span> = ' + name);
     if (s.area) {
@@ -729,7 +735,8 @@ function render() {
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    if (tab >= 15) {
+    if(tab>=30)draw7();
+    else if (tab >= 15) {
         drawExtended();
     } else if (tab >= 7) {
         drawLab();
@@ -739,6 +746,7 @@ function render() {
         if (tab === 0) {
             formula(graphFormula());
             surface();
+            pointView();
         }
         if (tab === 2) {
             formula('<span>f(x,y)</span> = ' + bowls[s.p][1]);

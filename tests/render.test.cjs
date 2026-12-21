@@ -38,7 +38,7 @@ function createSession(){
 }
 test('Render all labs, both lesson languages and every extension preset with storage unavailable',()=>{
   const {run,get}=createSession();
-  for(let id=0;id<30;id++){
+  for(let id=0;id<40;id++){
     try{
       run('switchTab('+id+'); render();');
       assert.ok(get('title').textContent);
@@ -57,14 +57,14 @@ test('Render all labs, both lesson languages and every extension preset with sto
         for(const [,key,min,max] of controls.matchAll(/type="range" id="(\w+)" min="([^"]+)" max="([^"]+)"/g)){
           const before=run('s.'+key);
           for(const value of [Number(min),Number(max),before]){
-            run('s.'+key+'='+value+'; changeExtended("'+key+'"); render();');
+            run('s.'+key+'='+value+'; (tab>=30?change7:changeExtended)("'+key+'"); render();');
             for(const [,name] of controls.matchAll(/id="(read\d+)"/g)){
               const val=String(get(name).textContent);
               assert.doesNotMatch(val,/NaN|undefined|Infinity/);
             }
           }
         }
-        if(id>=22&&id<=26)run('for(let j=0;j<traceFrames.length;j++){ s.frame=j; render() }');
+        if(id>=22&&id<=26||id===33||id===34)run('for(let j=0;j<traceFrames.length;j++){ s.frame=j; render() }');
       }
     }catch(error){throw new Error('Lab '+id+' failed. '+error.stack);}
   }

@@ -13,6 +13,6 @@ const html = read('index.html')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+css+'\n</style>')
   .replace(/<script src="([^"]+)"><\/script>/g, (_,name)=>'<script>\n'+read(name)+'\n</script>')
   .replace('</body>',()=>'<!-- Bundled font licenses\n'+notices+'\n-->\n</body>');
-const output=path.resolve(process.argv[2] || 'MathVerse-v6-Offline.html');
+const output=path.resolve(process.argv[2] || 'MathVerse-v7-Offline.html');
 fs.writeFileSync(output,html);
 console.log('Created '+output);

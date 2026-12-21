@@ -68,3 +68,21 @@ In Vector fields set strength to 1 and time to 0. Compare Rotation, Source and S
 
 </details>
 
+
+## 7.0 investigations
+
+1. Plot `f(x,y) = 6 - 3x - 2y`. Find two different points with the same height. Predict how far y must change if x increases by 2 to keep that height.
+2. In Green’s theorem, use radius 2 and strength 1. Switch to Stokes’ theorem with the same settings and tilt the disk to 60°. What happens when you reverse its orientation? Explain using the normal.
+3. In the divergence lab, double the radius from 1 to 2. Compare the change in flux with the change in surface area. Why do the factors differ?
+4. In Hash tables insert 19, 29, 39, 19. Predict each slot before stepping. In Shortest paths use A to F and compare the route at costs 3 and 12 for C–E.
+5. Enter 1, 2, 3, 4, 100 in Descriptive statistics. Replace 100 with 5. Which measure of center changes? Explain what the box plot shows.
+6. In Conditional probability set prevalence to 20%, hit rate to 80% and false positive rate to 10%. Draw a table for 10,000 people. What fraction of positive results are true positives?
+
+### Check your reasoning
+
+1. Both (2, 0) and (0, 3) have height 0. The change in y is −3.
+2. Circulation changes from 8π to 4π because cos(60°) = 1/2. Reversing the path and normal gives −4π.
+3. Flux increases eightfold. Area increases fourfold and the outward field component doubles.
+4. The slots are 9, 0 and 1. The repeated key stays at 9. The route changes from A–C–E–D–F (9) to A–C–B–D–F (10).
+5. The mean drops from 22 to 3. The median stays at 3. The long upper whisker shrinks.
+6. There are 1,600 true positives and 800 false positives. The fraction is 1,600 / 2,400 = 2/3.

@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const root = join(__dirname, '..', 'docs');
 const read = name => readFileSync(join(root, name), 'utf8');
 const sandbox = vm.createContext({paths:{}});
-for(const file of ['math.js','models.js','extended-models.js','study.js','new-lessons.js','urdu.js']){
+for(const file of ['math.js','models.js','extended-models.js','v7-models.js','study.js','new-lessons.js','urdu.js','v7-lessons.js']){
   vm.runInContext(read(file),sandbox,{filename:file});
 }
 const lib = vm.runInContext('({compile, surfaces, calculus, trajectory, integral, transform, endpoint, fourier, fourierShapes, riemann, taylor, tangentAt, partialModels, volume, oscillator, wave, circleMotion, limitModels, courses, lessons, routes, practice})',sandbox);
@@ -15,9 +15,9 @@ const {PI,abs,hypot}=Math;
 function near(a,b,tol=1e-7){assert.ok(abs(a-b)<tol, a+' should be within '+tol+' of '+b)}
 test('All lab routes have one course, one lesson and three answer choices',()=>{
   const ids=lib.courses.flatMap(course=>course[2]);
-  assert.equal(new Set(ids).size,30);
-  assert.equal(ids.length,30);
-  assert.equal(new Set(lib.routes).size,30);
+  assert.equal(new Set(ids).size,40);
+  assert.equal(ids.length,40);
+  assert.equal(new Set(lib.routes).size,40);
   for(const id of ids){
     assert.ok(lib.routes[id]);
     assert.equal(lib.lessons[id].length,3);
@@ -121,8 +121,8 @@ test('Circular velocity is perpendicular to acceleration',()=>{
 
 
 const extra = vm.runInContext('({urdu,odeModel,tripleModel,circuit,wireB,refract,fieldMaps,flow,eigenState,lensState,electric,dotModel,traceFor,treeNodes,graphEdges,searchValues})',sandbox);
-test('30 Urdu explanations each include an activity, worked example, quiz and reason',()=>{
-  assert.equal(extra.urdu.length,30);
+test('40 Urdu explanations each include an activity, worked example, quiz and reason',()=>{
+  assert.equal(extra.urdu.length,40);
   for(const [theory,trial,example,q,options,key,why] of extra.urdu){
     for(const text of [theory,trial,example,q,why])assert.match(text,/[\u0600-\u06ff]/);
     assert.equal(new Set(options.split('|')).size,3);
@@ -189,9 +189,9 @@ test('Eigenvector, quarter turn and dot product cases',()=>{
   for(let i=0;i<360;i++)assert.equal(extra.eigenState(3,i).eigenvalue,null);
   near(extra.dotModel(3,2,60).dot,3);near(extra.dotModel(2,3,90).dot,0);near(extra.dotModel(3,2,120).dot,-3);
 });
-test('All four sorts preserve their initial frame and sort repeated keys correctly',()=>{
+test('All six sorts preserve their initial frame and sort repeated keys correctly',()=>{
   for(const values of [[8,3,6,1,9,4,2,7,5],[1,1,3,2],[3,2,1],[1,2,3]]){
-    for(let p=0;p<4;p++){
+    for(let p=0;p<6;p++){
       const history=extra.traceFor(22,{p,values});
       assert.deepEqual([...history[0].a],values);
       assert.deepEqual([...history.at(-1).a],[...values].sort((a,b)=>a-b));
@@ -242,6 +242,57 @@ test('User arrays accept spaces, commas and duplicates but reject invalid or ove
   const parse=vm.runInContext('parseArray',sandbox);
   assert.deepEqual([...parse('3, 1, 2 2,99')],[3,1,2,2,99]);
   for(const v of ['','1','2, -5','2,0','100,1','4.5,6','NaN,3','2e1,3',Array(13).fill(1).join(',')])assert.equal(parse(v),null);
-  assert.equal(vm.runInContext('urduTitles.length',sandbox),30);
+  assert.equal(vm.runInContext('urduTitles.length',sandbox),40);
 });
 
+
+const v7=vm.runInContext('({parseGraph,curveCenter,slopeAt,estimateArea,theoremValues,hashSteps,shortestSteps,statsData,binomial,normalCDF,regression,conditional})',sandbox);
+test('Typed formulas map to the requested dimension and evaluate the original expression',()=>{
+ for(const [input,d,v] of [['f(x,y)=x² − y²',3,-5],['2xy',3,12],['f(x) = 2sin(π/2)+x**3',2,10],['z=2(x+1)',3,6],['y = √(x²)',2,2],['sin(x)cos(y)',3,Math.sin(2)*Math.cos(3)],['f(x,y)=6-3x-2y',3,-6]]){
+  const q=v7.parseGraph(input);
+  assert.equal(q.dim,d);
+  near(q.f(2,3),v);
+  near(v7.parseGraph(q.canonical).f(2,3),v);
+ }
+ assert.equal(v7.parseGraph('x','3').dim,3);
+ for(const input of ['f(x,y)','y=x+y','1.2.3','1..2','x²+y²=1','z=1/0','alert(1)','window.location','z=z+1','x=3','x+'])assert.throws(()=>v7.parseGraph(input));
+});
+test('Custom curve readings, shifts, corners, poles and reversed limits',()=>{
+ near(v7.curveCenter(x=>x*x+10),10);
+ near(v7.slopeAt(x=>x*x,2),4);
+ assert.ok(Number.isNaN(v7.slopeAt(Math.abs,0)));
+ near(v7.estimateArea(x=>x*x,2,0),-8/3);
+ assert.ok(Number.isNaN(v7.estimateArea(x=>1/x,-1,1)));
+});
+test('Green, tilted Stokes and outward flux agree with their domain integrals',()=>{
+ for(const [id,reverse,gain,answer] of [[30,false,1,8],[30,true,1,-8],[31,false,1,4],[31,true,1,-4],[32,false,1,32],[32,false,-1,-32]]){
+  const v=v7.theoremValues(id,{radius:2,tilt:60,gain,reverse});
+  near(v.inside,answer*PI);near(v.boundary,answer*PI);
+ }
+});
+test('Hash collisions wrap around and duplicate keys occupy just one slot',()=>{
+ const last=v7.hashSteps([19,29,39,19]).at(-1);
+ assert.equal(last.collisions,3);
+ assert.deepEqual([last.table[9],last.table[0],last.table[1]],[19,29,39]);
+ assert.equal(last.table.filter(x=>x!=null).length,3);
+});
+test('Dijkstra responds to edge cost changes and a zero-length trip',()=>{
+ for(const [weight,targetNode,cost,path] of [[3,5,9,'02435'],[12,5,10,'02135'],[1,0,0,'0']]){
+  const last=v7.shortestSteps({source:0,targetNode,weight}).at(-1);
+  assert.equal(last.dist[targetNode],cost);assert.equal(last.path.join(''),path);
+ }
+});
+test('Statistics distinguish mean, median, variance and a least squares line',()=>{
+ const v=v7.statsData([1,2,3,4,100]);
+ near(v.mean,22);near(v.median,3);near(v.q1,2);near(v.q3,4);
+ near(v7.statsData([1,2,3],true).variance,1);
+ near(v7.statsData([1,2,3]).variance,2/3);
+ const fit=v7.regression([1,2,2,4,3,6]);
+ near(fit.slope,2);near(fit.intercept,0);near(fit.r,1);
+});
+test('Binomial mass, normal interval and Bayes posterior',()=>{
+ near(v7.binomial(2,.5)[1],.5);
+ near(v7.binomial(40,.7).reduce((a,b)=>a+b),1);
+ near(v7.normalCDF(1)-v7.normalCDF(-1),.682689492,2e-7);
+ near(v7.conditional({prior:20,hit:80,falseHit:10}).posterior,2/3);
+});

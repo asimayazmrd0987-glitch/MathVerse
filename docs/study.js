@@ -291,6 +291,7 @@ function go(i) {
 // Resolve only known URL fragments. Other fragments open the graphing lab.
 function openRoute() {
     if ($('modal').open) $('modal').close();
+    if(plotFromURL())return;
     switchTab(max(0, routes.indexOf(location.hash.slice(1))));
 }
 
