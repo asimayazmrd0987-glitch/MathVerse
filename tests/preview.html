@@ -39,9 +39,9 @@ document.querySelector("#run").onclick=async function(){
     click("#top [data-do=search]");
     const ids=[...new Set([...app.contentDocument.querySelectorAll("#results14 [data-do]")].map(b=>b.dataset.do.slice(3)))];
     demand(ids.includes("circuits")&&ids.includes("circuit-lab"),"Original and new circuit routes");
-    demand(ids.length===147,"Expected 147 routes. Found "+ids.length);
+    demand(ids.length===211,"Expected 211 routes. Found "+ids.length);
     q("#popup").close();
-    log("PASS 147 searchable routes and live arm display");
+    log("PASS 211 searchable routes and live arm display");
     const labs=win.Engineering.labs;
     const legacy=ids.filter(id=>!labs.some(l=>l.id===id)&&!["departments","sheets","roadmap","classroom","account","missions","portfolio","subnets","circuit-lab"].includes(id));
     for(const [i,id] of legacy.entries()){
@@ -50,7 +50,7 @@ document.querySelector("#run").onclick=async function(){
       demand(q("#top strong")?.textContent && (work.hidden||work.innerHTML&&!work.innerText.includes("Check your input")),"Render "+id);
       if(i%12===0)await tick();
     }
-    log("PASS "+legacy.length+" original screens");
+    log("PASS "+legacy.length+" original and course screens");
     for(const [i,l] of labs.entries()){
       go(l.id);
       demand(q("#scene20 svg") && q("#substitution21 li"),l.id+" model");
@@ -132,7 +132,7 @@ document.querySelector("#run").onclick=async function(){
     }
     log("PASS CIDR, VLSM and viewport checks performed");
     app.width=390;
-    await load("../MathVerse-v23-Offline.html#beam");
+    await load("../MathVerse-v24-Offline.html#beam");
     demand(q("#scene20 svg")&&q("#substitution21 li"),"Standalone startup");
     fill("#input21",0,"change");fill("#output21",0,"change");click("[data-view=goal]");fill("#wanted21","1500");click("#apply21");
     demand(q("#pn0").value==="6","Standalone calculation");

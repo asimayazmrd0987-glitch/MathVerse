@@ -1,4 +1,20 @@
-# MathVerse 23 release review
+# MathVerse 24 release review
+
+V24 builds on V23. The engineering home screen and prior lab URLs are retained. A course library, nine study guides and 54 topic pages bring the route count to 211. See README.md for the course map.
+
+| Issue | Change |
+| --- | --- |
+| Sparse course outlines and scattered labs | Add subject guides, MS filters, adjustable examples, reasoning prompts, lab links and nine seminar problems. |
+| Revision required manually locating previous mistakes | Add course bookmarks, guided attempt tracking, a review filter, notes and profile-aware backups. |
+| Bisection could accept the midpoint solely because a function had very small scale | Preserve opposite endpoint signs without multiplying residuals, reject nonfinite endpoints and keep bisecting unless a zero is reached or the requested steps finish. |
+| Normal probabilities were forced to zero at nine standard deviations | Compute small tails directly and use symmetry for upper intervals. Floating-point range and display precision still apply. |
+| Empty or malformed training samples and too many clusters | Require at least two points with binary labels. Limit the cluster count by sample size. |
+| Timed quiz input could land between expiry and the display refresh | Check the clock on answer selection, guard repeat grading and use local calendar dates for daily study. |
+| A slow CSV import could change the next screen | Ignore file reads after navigation and report read errors. |
+
+The new content supports undergraduate practice and selected MS extensions. Instructors should review the methods, assumptions and examples before adopting them in a graded syllabus. No automated test evaluates the quality of a student's written proof.
+
+## V23 release history
 
 This project is based on the supplied V22 application. All original routes are retained. The internal file name platform22.js stays in place for continuity. The two new routes are #missions and #portfolio.
 

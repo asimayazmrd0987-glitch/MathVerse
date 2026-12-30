@@ -1,4 +1,4 @@
-"""MathVerse 23 focused Chromium checks. Run after npm run offline."""
+"""MathVerse 24 focused Chromium checks. Run after npm run offline."""
 from browser import port, ROOT, sync_playwright, tempfile, os, subprocess, shutil, time
 from pathlib import Path
 import urllib.request, json
@@ -109,7 +109,7 @@ def run(pw,site):
  standalone.on('pageerror',lambda e:errors.append(str(e)))
  standalone.on('request',lambda r:requests.append(r.url))
  standalone.context.set_offline(True)
- standalone.set_content((ROOT/'MathVerse-v23-Offline.html').read_text(encoding='utf-8'))
+ standalone.set_content((ROOT/'MathVerse-v24-Offline.html').read_text(encoding='utf-8'))
  standalone.wait_for_selector('#hero20')
  standalone.locator('.dash23 .quick23').first.click()
  standalone.wait_for_selector('.missionGrid23')

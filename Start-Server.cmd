@@ -4,7 +4,7 @@ cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (
   echo Install Node.js 24 LTS or newer from https://nodejs.org to use the server.
-  echo For offline study, open MathVerse-v23-Offline.html instead.
+  echo For offline study, open MathVerse-v24-Offline.html instead.
   pause
   exit /b 1
 )

@@ -23,7 +23,7 @@ globalThis.Campus20 = (() => {
     "recent",
     "calcHistory",
     "degrees",
-    "mastery20", "mastery23", "reviews23", "drafts23", "portfolio23", "mission23", "lesson23",
+    "course24", "mastery20", "mastery23", "reviews23", "drafts23", "portfolio23", "mission23", "lesson23",
     "plan20",
     "locale",
     "records20",
@@ -43,7 +43,7 @@ globalThis.Campus20 = (() => {
   }
   function restore(obj) {
     if (obj?.version !== 20 || !obj.data || typeof obj.data !== "object" || Array.isArray(obj.data))
-      throw Error("Choose a MathVerse backup in format 20 (versions 20–23).");
+      throw Error("Choose a MathVerse backup in format 20 (versions 20–24).");
     const data = obj.data,
       raw = JSON.stringify(data);
     if (raw.length > 2e6 || Object.keys(data).some((k) => ![...names, "completed"].includes(k)))
@@ -94,6 +94,7 @@ globalThis.Campus20 = (() => {
           Object.entries(v).some(([id,value])=>!Object.hasOwn(Engineering.byId,id) ||
             typeof value !== "string" || value.length > (k==="reflections20"?1600:1200)))
         throw Error("Invalid lab note.");
+      if (k==="course24" && !Curriculum24.valid(v)) throw Error("Invalid course progress.");
       if (k.endsWith("23") && !Experience23.validate(k,v)) throw Error("Invalid study data in "+k);
       if(k==="locale"&&![0,1,2,3].includes(v))throw Error("Invalid language.");
       if (k === "notes" && typeof v !== "string") throw Error("Invalid notes.");
@@ -407,7 +408,7 @@ globalThis.Campus20 = (() => {
   async function command(k) {
     switch (k) {
       case "backup":
-        A.download("MathVerse-23-backup.json", JSON.stringify(backup(), null, 2), "application/json");
+        A.download("MathVerse-24-backup.json", JSON.stringify(backup(), null, 2), "application/json");
         break;
       case "login":
       case "register":

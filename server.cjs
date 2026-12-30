@@ -255,5 +255,5 @@ module.exports = create;
 if (require.main === module) {
   let port = Number(process.env.PORT || 4173),
     host = process.env.HOST || "127.0.0.1";
-  create().listen(port, host, () => console.log("MathVerse 23  http://" + host + ":" + port));
+  create().listen(port, host, () => console.log("MathVerse 24  http://" + host + ":" + port));
 }

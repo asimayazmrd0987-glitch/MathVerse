@@ -1,14 +1,18 @@
-MATHVERSE 23   |   QUICK START
+MATHVERSE 24   |   QUICK START
 
 1. Extract the ZIP. In Windows use right-click > Extract All.
-2. Open MathVerse-v23-Offline.html in Chrome, Edge, Firefox or Safari.
+2. Open MathVerse-v24-Offline.html in Chrome, Edge, Firefox or Safari.
    The standalone file contains all guest lessons. No setup or key is needed.
-3. Select Open circuit lab and expand the five-minute exercise. Predict the
+3. Choose Explore courses. Open a subject or filter by MS. Click a lesson,
+   move the example slider, then try the independent check. Review missed
+   questions with the Review filter. Each course includes an applied seminar.
+4. Open Course-materials for printable exercises and separate answer keys.
+5. Select Open circuit lab and expand the five-minute exercise. Predict the
    two currents before moving the switch. Try a second voltage afterwards.
-4. Open Field challenges and try Conveyor gearbox. Use 600 rpm and adjust
+6. Open Field challenges and try Conveyor gearbox. Use 600 rpm and adjust
    tooth counts to reach 200 rpm. Choose Check design. Write your reasoning
    under Observations and choose Save to portfolio.
-5. Under Learning path, practise a level. Guided work stays separate from
+7. Under Learning path, practise a level. Guided work stays separate from
    independent checks. Return here for your spaced reviews.
 
 On a phone, open the menu in the upper left. To change language use Account
@@ -26,5 +30,5 @@ More help
 README.md          Features, calculations and limits
 CIRCUITS.md        Hands-on experiments with the board and meter
 WORKSHEET.md       Teaching exercises
-REVIEW.md          Changes from V22
+REVIEW.md          Changes in V24 and earlier releases
 TESTING.md         Test results and how to repeat the checks

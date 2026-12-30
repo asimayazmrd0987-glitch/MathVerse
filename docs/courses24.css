@@ -1,0 +1,55 @@
+#courses24{max-width:1180px;margin:auto;overflow-wrap:anywhere}
+#courses24 .cvTitle,.filters24,.track24,#courses24 .controls24,.crumb24,.intro24{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#courses24 .cvTitle,.intro24{justify-content:space-between;margin:20px 0}
+#courses24 h1,#courses24 h2{margin:9px 0}
+#courses24 .cvTitle p{margin:0}
+#courses24 .track24{flex-wrap:nowrap;gap:10px}
+#courses24 .track24 small{white-space:nowrap;color:var(--muted)}
+#courses24 progress{flex:1;width:120px;min-width:30px;height:7px;accent-color:var(--accent)}
+#courses24 .filters24{margin:20px 0}
+#courses24 :is(select,input:not([type=range]),textarea){border:1px solid var(--edge);background:var(--base);color:var(--fg);padding:12px;border-radius:10px;font:14px/1.5 Inter,sans-serif;min-width:0;max-width:100%}
+#courses24 .filters24 input{flex:1 1 265px}
+#courses24 .filters24 select{flex:1 1 150px}
+#courses24 .grid24{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#courses24 .courseCard24,#courses24 article,#courses24 .row24,.intro24{border:1px solid var(--edge);background:var(--sheet14);padding:19px;border-radius:16px;color:var(--fg)}
+#courses24 .courseCard24{display:flex;align-items:stretch;flex-direction:column;justify-content:start;white-space:normal;text-align:left;gap:0}
+#courses24 .courseCard24 p{margin:6px 0 20px;flex:1}
+#courses24 .courseCard24 strong{font:700 20px/1.2 var(--f20)}
+#courses24 .cardArt24{background:radial-gradient(ellipse at 90% 95%,color-mix(in srgb,var(--ink) 15%,#0c1525),#0c1525 85%);background-color:#0c1525;color:var(--ink);display:flex;justify-content:space-between;align-items:center;height:90px;overflow:hidden;padding:12px;border-radius:11px;margin:-6px -6px 16px}
+#courses24 .cardArt24 small{letter-spacing:1px;font-size:10px;color:inherit}
+#courses24 .cardArt24 svg{flex:0 1 63%;height:72px;width:63%}
+#courses24 .row24{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;width:100%;white-space:normal;text-align:left;margin-bottom:10px}
+#courses24 .idx24{font:700 19px var(--f20);color:var(--accent)}
+#courses24 .row24 strong{font-size:16px}
+#courses24 .row24 b,#courses24 summary,#courses24 output,#result24{color:var(--accent)}
+#courses24 .row24 small,#courses24 article small{display:block;font-weight:400;color:var(--muted);line-height:1.5;margin-top:6px}
+#courses24 .courseCard24:hover,#courses24 .row24:hover{border-color:var(--accent);background:var(--chip)}
+#courses24 .cols24{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+#courses24 article{margin-bottom:16px;padding:clamp(16px,2vw,28px)}
+#courses24 article h2{font:600 17px/1.5 Inter,sans-serif;letter-spacing:0}
+#courses24 article p{font-size:15px}
+#courses24 .formula24{background:var(--chip);font:600 19px/1.55 Georgia,serif;border-radius:9px;border-left:3px solid var(--accent);padding:12px 16px}
+#courses24 :is(textarea,#value24,#slider24){width:100%;accent-color:var(--accent);resize:vertical}
+#courses24 label{display:block;margin:14px 0 7px;font-size:14px}
+#courses24 .controls24,#result24:not(:empty){margin:14px 0;font-size:14px;line-height:1.6}
+#courses24 summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:700}
+#courses24 details{margin-top:10px;border-top:1px solid var(--edge)}
+#courses24 .quiz24{border-color:var(--accent)}
+#courses24 button:disabled{opacity:.55}
+#chart24{background:#0e1929;border-radius:12px;padding:12px;margin-top:9px}
+#chart24 svg{display:block;width:100%;max-height:205px}
+#stage20 .intro24{margin:0 0 16px;padding:12px 17px;background:linear-gradient(110deg,var(--tint),var(--sheet14));gap:8px}
+#stage20 .intro24 small{color:var(--muted);display:block;font-weight:400;margin-top:4px}
+@media(max-width:1080px){#courses24 .grid24{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#courses24 .cols24{display:block}#courses24 .row24{padding:14px;gap:10px}#courses24 .row24 b{font-size:12px}#courses24 .filters24{gap:6px}#courses24 .filters24 select{flex:1 1 110px;padding:10px 5px}#courses24 .filters24 input{flex-basis:100%}}
+@media(max-width:560px){#courses24 .grid24{grid-template-columns:1fr}#courses24 .cardArt24{height:72px}#courses24 .cardArt24 svg{height:60px}#courses24 .row24 strong{font-size:14px}#courses24 .row24 small{font-size:11px}}
+@media print{#courses24 article{break-inside:avoid}#courses24 .cols24{display:block}}
+#chart24 svg{height:auto}
+#courses24 #slider24{background:linear-gradient(to right,var(--accent) var(--val),var(--edge) var(--val)) no-repeat center/100% 5px}
+#courses24 .case24{margin-top:22px}
+#courses24 :is(.case24,.cvTitle) p{max-width:78ch}
+#courses24 .case24 li{font-size:14px;line-height:1.65;margin:6px 0}
+#courses24 .case24 ol{padding-left:22px}
+#courses24 .case24 summary{font-size:16px}
+#courses24 .case24 details{border:none;margin:0}
+#courses24 .case24 details details summary{font-size:14px}

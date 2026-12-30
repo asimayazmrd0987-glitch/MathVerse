@@ -1,6 +1,6 @@
 // Cache only the static classroom app, never third-party or private responses.
 const cachePrefix = "mathverse:static:" + self.registration.scope + ":";
-const cacheName = cachePrefix + "23.0.0";
+const cacheName = cachePrefix + "24.0.0";
 const files = [
   "./",
   "index.html",
@@ -9,7 +9,7 @@ const files = [
   "icon192.png",
   "icon512.png",
   "style.css",
-  "platform.css",
+  "platform.css", "courses24.css", "curriculum24.js", "courses24.js",
   "vendor/math.js",
   "models20.js",
   "engineering.js",

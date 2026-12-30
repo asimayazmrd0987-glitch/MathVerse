@@ -115,8 +115,8 @@ globalThis.CircuitLab = (() => {
   function report(d,table){
     const nodes=d.groups.filter(g=>g.terms.length);
     return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>MathVerse 23 · DC circuit report</title><style>body{max-width:850px;margin:auto;padding:24px;color:#152942;font:16px/1.5 system-ui}h2{color:#066760}svg{display:block;max-width:650px;margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ccd5de;font-size:13px}.dcEquation{color:#036760;font-weight:bold}section,tr{break-inside:avoid}.table20{overflow:auto}@media print{svg{width:75%}body{font-size:12px}}</style>
-      <body><h1>DC circuit report</h1><p>MathVerse 23 · Ideal steady-state model · ${new Date().toLocaleDateString()}</p>
+      <title>MathVerse 24 · DC circuit report</title><style>body{max-width:850px;margin:auto;padding:24px;color:#152942;font:16px/1.5 system-ui}h2{color:#066760}svg{display:block;max-width:650px;margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #ccd5de;font-size:13px}.dcEquation{color:#036760;font-weight:bold}section,tr{break-inside:avoid}.table20{overflow:auto}@media print{svg{width:75%}body{font-size:12px}}</style>
+      <body><h1>DC circuit report</h1><p>MathVerse 24 · Ideal steady-state model · ${new Date().toLocaleDateString()}</p>
       ${board(d.edges,{mini:true})}
       <p>White arrows show conventional current. The table uses signed references. Positive power is absorbed. A dash indicates no common voltage reference.</p>
       ${table(headings,outputTable(d))}<h2>1. Kirchhoff’s current law</h2>

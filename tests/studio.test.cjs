@@ -175,3 +175,10 @@ test("Old bookmarks still identify original labs, including ode and descent", ()
   require("../docs/engineering.js");
   for (const x of Engineering.labs) assert.equal(Object.hasOwn(labs, x.id), false, x.id);
 });
+test("Bisection respects scale and rejects undefined endpoints",()=>{
+  near(+run("cs-7",{method:1,exprN:"(x-1.25)*1e-12",a:1,b:2,steps:12}).metrics[0][1],1.25);
+  assert.throws(()=>run("cs-7",{method:1,exprN:"sqrt(x)-1",a:-2,b:2}),/bracket|finite|domain/i);
+});
+test("Clustering rejects empty samples and fractional class labels",()=>{
+  for(const dots of ["[]","[[0,0,0],[1,1,0.5]]"])assert.throws(()=>run("ml-2",{dots}),/training data/);
+});

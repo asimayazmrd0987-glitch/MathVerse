@@ -1,8 +1,8 @@
-# Running and publishing MathVerse 23
+# Running and publishing MathVerse 24
 
 ## Option 1 · Personal or offline use
 
-Extract the entire ZIP. Open MathVerse-v23-Offline.html in a modern browser. You can copy that one file to a USB drive. Some school browsers disable local HTML or browser storage. In that case use the local server below. You can also open docs/index.html with the docs folder intact.
+Extract the entire ZIP. Open MathVerse-v24-Offline.html in a modern browser. You can copy that one file to a USB drive. Some school browsers disable local HTML or browser storage. In that case use the local server below. You can also open docs/index.html with the docs folder intact.
 
 ## Option 2 · Local accounts, classes and sync
 
@@ -39,7 +39,7 @@ Use a GitHub repository and publish the contents of docs/ through GitHub Pages. 
 
 ### Updating an existing Vercel project
 
-1. Keep a copy of your existing source. Check for changes made since the uploaded V22 archive.
+1. Keep a copy of your existing source. Check for changes made since the V23 package.
 2. Place the contents of the extracted MathVerse folder at the project root. Keep your own Git history and local secrets. The root should contain vercel.json and docs/index.html.
 3. Use docs as the static output directory. The JavaScript and styles are already built. Check a preview first. Open the beam example, verify the 22.5 mm target, then open the IPv4 lab and export a plan.
 4. Promote the tested preview through your existing Vercel project when you are ready to update the public site. Keep the previous deployment available for rollback.

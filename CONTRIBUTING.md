@@ -25,3 +25,8 @@ For the v14 tools, register each route in docs/studio.js and supply an English a
 Define a new numerical model in docs/engineering.js. Give it a unique route, three parameter ranges, units, a formula, assumptions, three outputs and a prerequisite. Add its illustration in docs/models20.js. Every input drives a sweep. Keep the slider count practical because the solver checks every stop. In docs/experiments.js add the lab’s equations, question and explanation. In the templates @0 through @2 mean inputs and #0 through #2 mean calculated results. Keep the allowed range meaningful at all endpoints. Reuse existing controls and report generation in docs/platform22.js. Never change an older route to give a new lab the same name.
 
 After changes, run npm test and node tools/offline.cjs. Use tests/browser.py for browser checks. Keep third-party code and licenses in docs/vendor. Update docs/sw.js when cached assets change. Do not include a local database or API credentials in a release archive.
+
+
+## University courses in V24
+
+Add a stable ID and an authored numerical model in docs/curriculum24.js. Include prerequisites, assumptions, a method, a reasoning prompt and a model response. Add a substitution keyed by that ID to docs/courses24.js. Keep its input range consistent with the sample domain and tests. Ensure the related lab route exists. Update inventory counts and worksheet inputs if you change the six-topic structure. Regenerate with `node tools/worksheets.cjs` and `node tools/offline.cjs`. Change the static cache version for releases. See TESTING.md.

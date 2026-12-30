@@ -1292,7 +1292,7 @@ if (typeof document.querySelector === "function")
                 g + ic("next"),
                 courseIcons[g] || "code",
                 "fold " + (fold === g ? "down " : "") + (lab.group === g ? "current14" : ""),
-              ) + (fold === g ? '<div class="children14">' + ids.map(link).join("") + "</div>" : ""),
+              ) + (fold === g ? '<div class="children14">' + (Courses24.byGroup(g)?link(Courses24.home(Courses24.byGroup(g))):"") + ids.map(link).join("") + "</div>" : ""),
           )
           .join("") +
         "<h4>Study tools</h4>" +
@@ -1778,7 +1778,7 @@ if (typeof document.querySelector === "function")
                 window.MV20.localized(l.title)
               )
                 .toLowerCase()
-                .includes(query.value.toLowerCase()),
+                .includes(query.value.trim().toLowerCase()),
             )
             .map((l) => btn("go:" + l.key, l.title + "<small>" + l.group + "</small>"))
             .join("") || hint("Try a shorter keyword."));
@@ -1954,7 +1954,7 @@ if (typeof document.querySelector === "function")
             );
           const url = location.href.split("#")[0] + "#" + snapshot(includeData);
           prompt(
-            "Copy this link. It includes the current inputs. Offline links need the same local file path.",
+            lab.study24?"Copy this lesson link. Personal answers and notes stay private. Offline links need the same local file path.":"Copy this link. It includes the current inputs. Offline links need the same local file path.",
             url,
           );
           break;
@@ -3105,8 +3105,10 @@ if (typeof document.querySelector === "function")
       let file = e.target.files[0];
       if (!file) return;
       if (file.size > 12000) return toast("Use a CSV up to 12 KB.");
-      const text = await file.text();
+      const dest=v;
       try {
+        const text = await file.text();
+        if (dest!==v || key!=="data") return;
         csv14(text);
         v.csv = text;
         draw14();
@@ -3181,8 +3183,7 @@ if (typeof document.querySelector === "function")
           "Two-sided z test",
           "z = " +
             fix(z) +
-            "　p ≈ " +
-            fix(p) +
+            (p===0?"　p &lt; 10⁻³⁰⁰":"　p ≈ " + fix(p)) +
             "<br>95% confidence interval [" +
             fix(s.mean - 1.96 * se) +
             ", " +
@@ -3386,9 +3387,9 @@ if (typeof document.querySelector === "function")
       const a = JSON.parse(def("dots", JSON.stringify(pts0)));
       if (
         !Array.isArray(a) ||
-        a.length > 80 ||
+        a.length < 2 || a.length > 80 ||
         !a.every(
-          (t) => Array.isArray(t) && t.length === 3 && t.every((x) => Number.isFinite(x) && x >= 0 && x <= 1),
+          (t) => Array.isArray(t) && t.length === 3 && [0,1].includes(t[2]) && t.every((x) => Number.isFinite(x) && x >= 0 && x <= 1),
         )
       )
         throw Error("Invalid training data.");
@@ -3404,7 +3405,7 @@ if (typeof document.querySelector === "function")
         centers = [],
         dist = (x, y, p) => (x - p[0]) ** 2 + (y - p[1]) ** 2;
       if (i === 2) {
-        let k = integer("k", "Clusters", 3, 2, 4),
+        let k = integer("k", "Clusters", 3, 2, min(4,a.length)),
           steps = progress14(12, 3, "epochs", "Iterations");
         centers = seq(k, (j) => a[j % a.length]);
         predict = (x, y) => {
@@ -3790,7 +3791,7 @@ if (typeof document.querySelector === "function")
           b = num("b", "Right", 2),
           n = progress14(16, 4, "steps", "Iterations");
         if (/[^x]/.test(vars(u))) throw Error("Use x only.");
-        if (method && (a >= b || f(a) * f(b) > 0)) throw Error("Choose ordered bounds that bracket a root.");
+        if (method && (a >= b || !Number.isFinite(f(a)) || !Number.isFinite(f(b)) || (f(a)!==0 && f(b)!==0 && Math.sign(f(a))===Math.sign(f(b))))) throw Error("Choose ordered bounds that bracket a root.");
         const rows = [["Step", "x", "f(x)"]];
         let x = a;
         for (let j = 0; j <= n; j++) {
@@ -3798,9 +3799,9 @@ if (typeof document.querySelector === "function")
           let y = f(x);
           if (!isFinite(y)) throw Error("Undefined value. Change starting values.");
           rows.push([j, x, y]);
-          if (abs(y) < 1e-10 || j === n) break;
+          if (y===0 || (!method && abs(y)<1e-10) || j===n) break;
           if (method) {
-            if (f(a) * y <= 0) b = x;
+            if (Math.sign(f(a)) !== Math.sign(y)) b = x;
             else a = x;
           } else {
             let m = slopeAt(f, x);
@@ -3840,8 +3841,8 @@ if (typeof document.querySelector === "function")
       ),
     );
     const stamp = (d = new Date()) => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
-    const today = stamp(),
-      studyDays = read("days", []),
+    let today = stamp();
+    const studyDays = read("days", []),
       missed = read("missed", []),
       trials = read("trials", []);
     let exam = null;
@@ -3855,9 +3856,11 @@ if (typeof document.querySelector === "function")
       }
       return n;
     }
-    const dayId = floor(Date.now() / 86400000) % practice.length;
+    const dayId = () => {const d=new Date();return floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / 86400000) % practice.length;};
     function home14() {
-      const last = read("last", "studio");
+      today=stamp();
+      const previous = read("last", "studio");
+      const last = typeof previous==="string" && Object.hasOwn(labs,previous) ? previous : "studio";
       body14 = card(
         "My learning",
         hint("Local profile • " + today) +
@@ -3925,7 +3928,7 @@ if (typeof document.querySelector === "function")
           "Recent exams",
           trials.length ? matrix14(trials.slice(0, 5)) : hint("Finish a quiz to see your results here."),
         );
-      actions.daily = () => beginExam([dayId], false);
+      actions.daily = () => beginExam([dayId()], false);
       actions.revision = () =>
         beginExam(
           missed.length
@@ -3943,6 +3946,8 @@ if (typeof document.querySelector === "function")
       if (key !== "exam") go14("exam");
     }
     function finishExam() {
+      if(!exam || exam.done)return;
+      today=stamp();
       let right = 0;
       exam.ids.forEach((id, j) => {
         const correct = exam.answers[j] === practice[id][3];
@@ -4048,6 +4053,7 @@ if (typeof document.querySelector === "function")
       a.forEach(
         (_, i) =>
           (actions["answer" + i] = () => {
+            if (exam.deadline && Date.now()>=exam.deadline) return finishExam();
             if (!reveal) exam.answers[j] = i;
           }),
       );

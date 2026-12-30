@@ -1,10 +1,37 @@
-# MathVerse 23
+# MathVerse 24
 
 Explore math and engineering by changing a model, predicting what happens and checking the numbers. The project includes the original math, physics, algorithms, statistics and machine learning collection, plus 32 engineering experiments across eight departments, an IPv4 networking lab and a hands-on DC circuit laboratory.
 
-**Start here.** Extract the ZIP and open [MathVerse-v23-Offline.html](MathVerse-v23-Offline.html) in a modern browser. Guest study needs no account, installer or network. The optional account and classroom server is described in [PUBLISH.md](PUBLISH.md).
+**Start here.** Extract the ZIP and open [MathVerse-v24-Offline.html](MathVerse-v24-Offline.html) in a modern browser. Guest study needs no account, installer or network. The optional account and classroom server is described in [PUBLISH.md](PUBLISH.md).
 
-## A first session in V23
+## Start a university course
+
+Open **Course library** in the sidebar or select **Explore courses** on the engineering home page. Search a concept such as *covariance*, filter by **MS**, or open a subject. The first four topics in each study guide focus on undergraduate work. The last two and the applied seminar introduce more advanced analysis. The new course content is in English.
+
+**Try Machine Learning → Scaled dot-product attention.** Change the raw score with the slider and watch how the first attention weight changes. For the independent check, divide the new score by the square root of the key dimension before applying softmax. Type a decimal or a fraction and check your answer. Explain why the scaling matters and compare your argument with the model response.
+
+| Subject | Topics in the study guide | Applied seminar |
+| --- | --- | --- |
+| Calculus I | Continuity, chain rule, implicit derivatives, optimization, epsilon–delta proofs, fixed points | Certify a sensor reading |
+| Calculus II | Integration by parts, partial fractions, improper integrals, geometric tails, uniform convergence, Parseval | Bound filter truncation error |
+| Calculus III | Directional derivatives, polar Jacobian, arc length, flux, multipliers, Hessians | Minimize tank cost |
+| Physics | Work, rolling, thermodynamics, RC transients, normal modes, quantum wells | Estimate damping from measured peaks |
+| Algebra | Roots, elimination, rank and nullity, projection, SVD, regularization | Diagnose an unstable inverse |
+| Algorithms | Recurrences, amortization, critical paths, network flow, approximation, randomized quicksort | Prove a routing bottleneck |
+| Probability & Statistics | Covariance, Poisson processes, confidence intervals, Bayesian updating, Fisher information, Markov chains | Interpret repeated screenings |
+| Machine Learning | F1, cross-entropy, leakage, PCA, attention, ensemble variance | Select a deployment threshold |
+| Computer Science | Cache time, CPU scheduling, joins, bandwidth, quorum overlap, queues | Budget service latency |
+
+### Practice and teaching
+
+- Each lesson contains a worked example, a nine-sample chart, a numerical question and an open reasoning prompt. Use **Related lab** to connect the topic to an existing visualization. Some related labs demonstrate a prerequisite.
+- Use a decimal point, decimal comma or simple fraction. The absolute tolerance is 0.0005. **Show solution** or moving the example to the current question input before passing records guided work. **New case** gives a different input and answer. Use **Review** to revisit guided and incorrect checks.
+- The course progress count reflects successful independent numerical checks. It is separate from the original 40 foundation questions and engineering levels. Reasoning prompts and seminars are self-assessed. A check is not an academic grade.
+- Bookmark topics and keep a 1,200-character reasoning note per lesson. Local storage is scoped to the current profile. Course data is included in **Account & backups**. Export before changing browser, device, or offline file location. Shared links exclude personal answers and notes.
+- Each study guide offers a printable problem set and a separate solution key. The project ZIP also contains them in [Course-materials](Course-materials/). Open an HTML sheet and use your browser’s Print option. Share only the problem file for independent work. Answer keys are public study materials.
+- Use `#courses` for the library, `#course-ml` for Machine Learning or `#topic-attention` for a specific lesson. Course links work in the hosted and standalone editions.
+
+## Engineering and classroom tools
 
 - **Try a five-minute circuit lesson.** Open Circuit laboratory and expand the exercise above the board. Predict the two currents, explain what changes, and export the answer sheet. The lesson, hints, results and report are available in English, Urdu, Spanish and Arabic.
 - **Solve a field challenge.** Each department has one design brief. Change the controls and check the design against its constraints. Open **3D comparison** to rotate the current and pinned models together and read numerical differences.

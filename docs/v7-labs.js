@@ -200,7 +200,7 @@ function statsView(){
   poly(curve,mint,3);line([X,Y],[X+w,Y],axisColor);
   for(let i=-4;i<=4;i+=2)label(fmt(s.mu+i*s.sigma),point(i)[0],Y+18,textColor,13);
   for(const v of [A,B])if(abs(v)<=4)line([point(v)[0],Y],point(v),gold,2);
-  showRead(pct(normalCDF(u)-normalCDF(a)),pct(normalCDF(a)),pct(1-normalCDF(u)),num(A)+' • '+num(B));
+  showRead(pct(a>0?normalCDF(-a)-normalCDF(-u):normalCDF(u)-normalCDF(a)),pct(normalCDF(a)),pct(normalCDF(-u)),num(A)+' • '+num(B));
   legend([[mint,'Density • μ ± 4σ view'],[gold,'Limits']]);
  }else if(tab===38){
   const q=regression(s.data),lo=q.x.a[0],hi=q.x.a.at(-1),fit=x=>q.slope*x+q.intercept;

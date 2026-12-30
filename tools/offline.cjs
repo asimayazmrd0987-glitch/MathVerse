@@ -26,11 +26,12 @@ const html = read("index.html")
   )
   .replace('<link rel="stylesheet" href="platform.css">', () => "<style>" + read("platform.css") + "</style>")
   .replace('<link rel="stylesheet" href="circuits.css">', () => "<style>" + read("circuits.css") + "</style>")
+  .replace('<link rel="stylesheet" href="courses24.css">', () => "<style>" + read("courses24.css") + "</style>")
   .replace('<link rel="manifest" href="manifest.webmanifest">', "")
   .replace('href="mark.svg"', 'href="data:image/svg+xml;base64,' + embed("mark.svg") + '"')
   .replace('src="mark.svg"', 'src="data:image/svg+xml;base64,' + embed("mark.svg") + '"')
   .replace('<link rel="stylesheet" href="style.css">', () => "<style>\n" + css + "\n</style>")
   .replace(/<script src="([^"]+)"><\/script>/g, (_, name) => "<script>\n" + read(name) + "\n</script>");
-const output = path.resolve(process.argv[2] || "MathVerse-v23-Offline.html");
+const output = path.resolve(process.argv[2] || "MathVerse-v24-Offline.html");
 fs.writeFileSync(output, html);
 console.log("Created " + output);

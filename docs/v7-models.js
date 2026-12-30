@@ -135,10 +135,22 @@ function binomial(n,p){
  return row;
 }
 function normalCDF(z){
- if(z<=-9)return 0;if(z>=9)return 1;
- const t=1/(1+.2316419*abs(z));
- const area=exp(-z*z/2)/sqrt(TAU)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
- return z<0?area:1-area;
+ // Evaluate the small tail directly to avoid subtracting nearly equal numbers.
+ const x=abs(z);
+ if(x===0)return 0.5;
+ if(x>39)return z<0?0:1;
+ const density=exp(-x*x/2)/sqrt(TAU);
+ let tail;
+ if(x<2){
+   let term=x,total=x;
+   for(let i=1;i<=32;i++){term*=x*x/(2*i+1);total+=term;}
+   tail=0.5-density*total;
+ }else{
+   let fraction=0;
+   for(let i=112;i>0;i--)fraction=i/(x+fraction);
+   tail=density/(x+fraction);
+ }
+ return z<0?tail:1-tail;
 }
 function regression(data){
  const pts=Array.from({length:data.length/2},(_,i)=>data.slice(i*2,i*2+2));

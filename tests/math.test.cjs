@@ -296,3 +296,10 @@ test('Binomial mass, normal interval and Bayes posterior',()=>{
  near(v7.normalCDF(1)-v7.normalCDF(-1),.682689492,2e-7);
  near(v7.conditional({prior:20,hit:80,falseHit:10}).posterior,2/3);
 });
+test('Standard normal symmetry, center and rare tails',()=>{
+  assert.equal(v7.normalCDF(0),.5);
+  for(const [x,y] of [[1,.15865525393145707],[2,.02275013194817921],[5,2.866515718791933e-7],[9,1.12858840595384e-19],[12,1.77648211207768e-33]]){
+    assert.ok(Math.abs(v7.normalCDF(-x)/y-1)<1e-12);
+    assert.equal(v7.normalCDF(x)+v7.normalCDF(-x),1);
+  }
+});

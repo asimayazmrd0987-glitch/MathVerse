@@ -210,6 +210,7 @@ globalThis.MV20 = (() => {
       register(l.id, l.title, l.note, false);
       A.labs[l.id].tags = [...dept[l.d], l.formula, l.prior, l.note, ...l.inputs.map(x=>x[0]), ...l.outputs.map(x=>x[0])].join(" ");
     }
+    Courses24.install(A,register);
     Calc20.setup(A);
     Campus20.init(A, { draw: show, link, labNow, context });
     if (locale) {
@@ -239,6 +240,7 @@ globalThis.MV20 = (() => {
   function nav() {
     return (
       navLink("departments", "Engineering labs", "cube") +
+      navLink("courses","Course library","book") +
       A.btn("calc20", "Calculator", "solve") +
       navLink("missions","Field challenges","bolt") +
       navLink("portfolio","Portfolio","book") +
@@ -307,7 +309,7 @@ globalThis.MV20 = (() => {
   function after() {
     const st = A.state();
     if (st.lab.private)
-      for (let type of ["share", "save", "export"])
+      for (let type of (st.lab.study24?["save","export"]:["share","save","export"]))
         $("top").querySelector("[data-do=" + type + "]").hidden = true;
     if (st.lab.modern) {
       const lang = $("top").querySelector("[data-do=lang]");
@@ -317,7 +319,8 @@ globalThis.MV20 = (() => {
     if (!st.lab.modern && st.key === "home") {
       const extra = document.createElement("div");
       extra.className = "mcard";
-      extra.innerHTML =
+      const checked=A.read("course24",{});
+      extra.innerHTML = "<h3>University courses</h3><p>"+(Curriculum24.valid(checked)?Object.values(checked).filter(x=>x.status==="passed").length:0)+" of 54 practice checks passed</p>"+link("courses","Course library","primary")+
         "<h3>Engineering progress</h3><p>" +
         labs.reduce((n, l) => n + level(l), 0) +
         " of 96 level checks completed</p>" +
@@ -326,7 +329,7 @@ globalThis.MV20 = (() => {
       $("canvas14")?.prepend(extra);
     }
     const title = $("rail").querySelector(".mbrand");
-    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>23</small>");
+    if (!title.querySelector("small")) title.insertAdjacentHTML("beforeend", "<small>24</small>");
     translate();
   }
   function show() {
@@ -335,7 +338,8 @@ globalThis.MV20 = (() => {
     root.className = "wide platform20";
     root.innerHTML = '<div id="stage20"></div>';
     root.scrollTop = 0;
-    if (key === "departments") catalog();
+    if (A.state().lab.study24) Courses24.show(A);
+    else if (key === "departments") catalog();
     else if(key==="missions") Experience23.missions(A);
     else if(key==="portfolio") Experience23.portfolio(A);
     else if (key === "roadmap"){roadmap(); Experience23.reviews(A);}
@@ -365,6 +369,7 @@ globalThis.MV20 = (() => {
         "Engineering labs",
         "Explore 32 models across 8 departments. Predict, test and review your results.",
       ) +
+      (selection < 0 ? '<section class="intro24"><div><strong>University courses</strong><small>9 subjects · 54 guided topics · 18 MS extensions</small></div>'+link("courses","Explore courses →","primary")+'</section>' : "") +
       (selection < 0 ? '<section id="featured22"></section>' : "") +
       (selection === 0 ? link("circuit-lab","Circuit laboratory","primary") : "") +
       '<div class="section20"><h2>' +
@@ -779,7 +784,7 @@ globalThis.MV20 = (() => {
     stop();
     if ($("paste21").getAttribute("aria-invalid")==="true" &&
         !confirm("The readings contain an error. Download the report without them?")) return;
-    const title = "MathVerse 23 · " + l.title;
+    const title = "MathVerse 24 · " + l.title;
     const html =
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
       title +
